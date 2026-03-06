@@ -1,0 +1,34 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: redis-zk-dist-lock-pitfall
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: 
+      database: 0
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: -1ms
+
+curator:
+  zookeeper:
+    connect-string: localhost:2181
+    session-timeout-ms: 30000
+    connection-timeout-ms: 15000
+    namespace: dist-lock
+  retry:
+    base-sleep-time: 1000ms
+    max-retries: 3
+
+redisson:
+  address: redis://localhost:6379
+  connection-timeout: 10000
+  timeout: 3000
